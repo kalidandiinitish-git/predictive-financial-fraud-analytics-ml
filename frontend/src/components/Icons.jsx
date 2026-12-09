@@ -94,7 +94,7 @@ export function Wordmark({ className = '', tone = 'text-ink-900' }) {
     <span className={`flex items-center gap-2.5 ${className}`}>
       <Logo />
       <span className={`text-[17px] font-semibold tracking-tightest ${tone}`}>
-        FraudStream<span className="text-brand-500">.</span>
+        Fraud Analytics<span className="text-brand-500">.</span>
       </span>
     </span>
   );

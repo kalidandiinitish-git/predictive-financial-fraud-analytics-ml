@@ -1,4 +1,4 @@
-# Model card: FraudStream AI detector v1.0.0
+# Model card: Predictive Financial Fraud Analytics v1.0.0
 
 Generated from the training run recorded in
 `ml-engine/models/model_metadata.json`. Re-run

@@ -2,7 +2,7 @@
   "name": "fraudstream-ai-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "FraudStream AI dashboard - React 16 + Tailwind + Recharts + Supabase",
+  "description": "Predictive Financial Fraud Analytics - React 16 + Tailwind + Recharts + Supabase",
   "type": "module",
   "scripts": {
     "dev": "vite",

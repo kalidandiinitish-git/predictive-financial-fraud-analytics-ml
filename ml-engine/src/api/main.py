@@ -68,7 +68,7 @@ SAFE_FILENAME = re.compile(r"^[A-Za-z0-9._-]+$")
 STARTED_AT = time.time()
 
 app = FastAPI(
-    title="FraudStream AI Detection Engine",
+    title="Predictive Financial Fraud Analytics - Detection Engine",
     description=(
         "Generator based pseudo-streaming credit card fraud detection: real-time "
         "scoring, risk bands, account risk aggregation and stream control."

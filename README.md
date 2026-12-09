@@ -1,4 +1,4 @@
-# FraudStream AI
+# Predictive Financial Fraud Analytics using Machine Learning
 
 Real-time pseudo-streaming credit card fraud detection. Transactions are replayed
 through a Python generator one at a time, scored in under a millisecond, mapped

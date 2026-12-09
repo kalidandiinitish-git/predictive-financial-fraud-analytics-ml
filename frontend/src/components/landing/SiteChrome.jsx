@@ -47,7 +47,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-page flex h-[68px] items-center justify-between gap-6">
-        <Link to="/" className="rounded" aria-label="FraudStream AI home">
+        <Link to="/" className="rounded" aria-label="Predictive Financial Fraud Analytics home">
           <Wordmark />
         </Link>
 
@@ -150,7 +150,7 @@ export function SiteFooter() {
           <div className="flex items-center gap-2.5">
             <Logo />
             <span className="text-[17px] font-semibold tracking-tightest text-white">
-              FraudStream<span className="text-brand-400">.</span>
+              Predictive Financial<span className="text-brand-400">.</span> Fraud Analytics
             </span>
           </div>
           <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-white/60">
@@ -185,7 +185,7 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-5 text-[12.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>FraudStream AI - Team 47. Built for the real-time fraud detection brief.</p>
+          <p>Predictive Financial Fraud Analytics using Machine Learning - Team 47. Built for the real-time fraud detection brief.</p>
           <p>
             Model and metrics measured on the ULB credit card fraud dataset. No production
             cardholder data is used.

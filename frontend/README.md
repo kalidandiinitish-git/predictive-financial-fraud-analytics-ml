@@ -1,6 +1,6 @@
 # Frontend
 
-React 16 dashboard for FraudStream AI: a public landing page and an authenticated
+React 16 dashboard for Predictive Financial Fraud Analytics using Machine Learning: a public landing page and an authenticated
 console for live monitoring, alert triage, account risk and model analytics.
 
 ## Stack

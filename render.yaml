@@ -1,4 +1,4 @@
-# Render blueprint for the FraudStream AI detection engine.
+# Render blueprint for the Predictive Financial Fraud Analytics detection engine.
 #
 # Render builds and starts from `rootDir`, so every relative path the engine
 # resolves (models/, data/) lines up with the local layout.

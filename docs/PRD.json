@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Real-Time Pseudo-Streaming Credit Card Fraud Detection",
-    "short_name": "FraudStream AI",
+    "short_name": "Predictive Financial Fraud Analytics using Machine Learning",
     "category": "Anomaly Detection / Machine Learning / Real-Time Fraud Detection",
     "version": "1.0.0",
     "status": "Development",
@@ -488,7 +488,7 @@
   },
 
   "frontend": {
-    "application": "FraudStream AI Dashboard",
+    "application": "Predictive Financial Fraud Analytics Dashboard",
     "pages": [
       {
         "name": "Login",
@@ -805,7 +805,7 @@
   },
 
   "hackathon_demo_flow": [
-    "Login to FraudStream AI",
+    "Login to Predictive Financial Fraud Analytics",
     "Open live monitoring dashboard",
     "Start pseudo-stream",
     "Show transaction arriving one by one",

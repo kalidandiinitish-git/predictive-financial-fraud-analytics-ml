@@ -17,7 +17,7 @@ export function Hero() {
             <br className="hidden sm:block" /> first <span className="text-brand-500">50 milliseconds</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[16.5px] leading-relaxed text-ink-600">
-            FraudStream scores every transaction the moment it arrives, one at a time, through a
+            Our system scores every transaction the moment it arrives, one at a time, through a
             Python generator instead of a nightly batch. Risky transactions are flagged, repeat
             offenders roll up into account-level risk, and your analysts see it happen live.
           </p>
@@ -106,7 +106,7 @@ export function FeatureGrid() {
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
             Fewer than two in a thousand transactions in this dataset are fraudulent. A model that
-            optimises accuracy will happily miss all of them. FraudStream is built around that
+            optimises accuracy will happily miss all of them. This system is built around that
             imbalance from the first line of the pipeline.
           </p>
         </div>

@@ -1,5 +1,5 @@
 -- =====================================================================
--- FraudStream AI - demo seed data
+-- Predictive Financial Fraud Analytics - demo seed data
 --
 -- Fictional rows so the dashboard has content before the first stream run.
 -- Every identifier is prefixed with SEED so it is easy to remove:
