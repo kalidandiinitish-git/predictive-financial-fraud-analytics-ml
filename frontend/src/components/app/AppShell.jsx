@@ -192,8 +192,13 @@ function Sidebar({ open, onClose }) {
         <div className="flex h-[64px] items-center justify-between gap-2 border-b border-white/8 px-4">
           <Link to="/" className="flex items-center gap-2.5" aria-label="Predictive Financial Fraud Analytics home">
             <Logo className="h-7 w-7" />
-            <span className="text-[15.5px] font-semibold tracking-tightest text-white">
-              FraudStream<span className="text-brand-400">.</span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-[11px] font-bold tracking-tight text-white">
+                Predictive Financial
+              </span>
+              <span className="text-[10px] font-medium tracking-wide text-white/70">
+                Fraud Analytics · ML
+              </span>
             </span>
           </Link>
           <button

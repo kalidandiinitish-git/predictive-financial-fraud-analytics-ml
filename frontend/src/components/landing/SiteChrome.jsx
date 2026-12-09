@@ -147,10 +147,15 @@ export function SiteFooter() {
     <footer className="dark-surface bg-ink-900 text-white">
       <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Logo />
-            <span className="text-[17px] font-semibold tracking-tightest text-white">
-              Predictive Financial<span className="text-brand-400">.</span> Fraud Analytics
+          <div className="flex items-start gap-2.5">
+            <Logo className="mt-0.5 shrink-0" />
+            <span className="flex flex-col leading-tight">
+              <span className="text-[13px] font-bold tracking-tight text-white">
+                Predictive Financial Fraud Analytics
+              </span>
+              <span className="text-[10.5px] font-medium tracking-wide text-white/60">
+                using Machine Learning
+              </span>
             </span>
           </div>
           <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-white/60">

@@ -93,8 +93,13 @@ export function Wordmark({ className = '', tone = 'text-ink-900' }) {
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
       <Logo />
-      <span className={`text-[17px] font-semibold tracking-tightest ${tone}`}>
-        Fraud Analytics<span className="text-brand-500">.</span>
+      <span className={`flex flex-col leading-tight ${tone}`}>
+        <span className="text-[13px] font-bold tracking-tight">
+          Predictive Financial Fraud Analytics
+        </span>
+        <span className="text-[10.5px] font-medium tracking-wide text-ink-500">
+          using Machine Learning
+        </span>
       </span>
     </span>
   );
