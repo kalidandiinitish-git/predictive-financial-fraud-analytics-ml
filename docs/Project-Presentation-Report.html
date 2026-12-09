@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Predictive Financial Fraud Analytics using Machine Learning — Full Project Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0b1324; --muted: #526079; --line: #dde2ec; --soft: #f5f7fb;
+    --brand: #e8582a; --brand-light: #fff0eb; --navy: #0b1526;
+    --green: #0a7c58; --green-bg: #edfaf4; --amber: #9a5f00; --amber-bg: #fff8e6;
+    --red: #b91c3c; --red-bg: #fef2f5; --blue: #1e4fa8; --blue-bg: #eef3fd;
+    --purple: #5b2d8e; --purple-bg: #f5f0fd;
+  }
+  html { font-size: 10.5pt; color: var(--ink); font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.55; }
+  body { background: white; }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    background: var(--navy); color: white; padding: 24mm 20mm; break-after: page;
+  }
+  .cover-eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--brand); margin-bottom: 6mm; }
+  .cover h1 { font-size: 26pt; font-weight: 800; line-height: 1.1; margin-bottom: 5mm; }
+  .cover h1 span { color: var(--brand); }
+  .cover-sub { font-size: 12pt; color: rgba(255,255,255,.7); max-width: 140mm; line-height: 1.6; margin-bottom: 12mm; }
+  .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 16mm; padding-top: 8mm; border-top: 1px solid rgba(255,255,255,.12); }
+  .cover-meta-item { font-size: 8.5pt; color: rgba(255,255,255,.55); }
+  .cover-meta-item b { display: block; font-size: 9.5pt; color: rgba(255,255,255,.9); margin-bottom: 1mm; }
+  .badge { display: inline-block; background: var(--brand); color: white; font-size: 7.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 1.5mm 4mm; border-radius: 3px; margin-right: 2mm; margin-bottom: 2mm; }
+  .badge.green { background: var(--green); }
+  .badge.blue  { background: var(--blue); }
+
+  /* ── TOC ── */
+  .toc-page { padding: 16mm 0; break-after: page; }
+  .toc-page h2 { font-size: 16pt; font-weight: 800; margin-bottom: 7mm; color: var(--ink); }
+  .toc-entry { display: flex; align-items: baseline; gap: 3mm; padding: 2mm 0; border-bottom: 1px dotted var(--line); }
+  .toc-num { font-size: 8pt; font-weight: 700; color: var(--brand); min-width: 8mm; }
+  .toc-title { font-size: 9.5pt; font-weight: 600; flex: 1; }
+  .toc-sub { font-size: 8.5pt; color: var(--muted); padding: 1mm 0 1mm 11mm; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 10mm 0; break-inside: avoid; }
+  .section + .section { border-top: 2px solid var(--line); }
+  .section-num { font-size: 7.5pt; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--brand); margin-bottom: 2mm; }
+  .section h2 { font-size: 17pt; font-weight: 800; color: var(--ink); line-height: 1.2; margin-bottom: 3mm; }
+  .section h3 { font-size: 11pt; font-weight: 700; color: var(--ink); margin: 5mm 0 2mm; }
+  .section h4 { font-size: 9.5pt; font-weight: 700; color: var(--muted); margin: 4mm 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; }
+  .lead { font-size: 10.5pt; color: var(--muted); line-height: 1.65; margin-bottom: 4mm; }
+  p { margin-bottom: 3mm; font-size: 9.5pt; line-height: 1.6; }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 3mm 0 5mm; }
+  th { background: var(--navy); color: white; font-weight: 700; text-align: left; padding: 2.5mm 3.5mm; font-size: 8pt; letter-spacing: .04em; }
+  td { padding: 2.5mm 3.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--soft); }
+  tr.highlight td { background: #fff8e1; font-weight: 600; }
+
+  /* ── STAT GRID ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+  .stat-grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+  .stat-grid.cols2 { grid-template-columns: repeat(2, 1fr); }
+  .stat-box { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 4mm; }
+  .stat-box .num { font-size: 20pt; font-weight: 800; color: var(--brand); line-height: 1; }
+  .stat-box .num.green { color: var(--green); }
+  .stat-box .num.blue  { color: var(--blue); }
+  .stat-box .lbl { font-size: 7.5pt; font-weight: 600; color: var(--muted); margin-top: 1.5mm; text-transform: uppercase; letter-spacing: .06em; }
+  .stat-box .detail { font-size: 7pt; color: var(--muted); margin-top: 1mm; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 4px; padding: 4mm 5mm; margin: 4mm 0; font-size: 9pt; line-height: 1.6; break-inside: avoid; }
+  .callout.info   { background: var(--blue-bg);   border-left: 3px solid var(--blue); }
+  .callout.good   { background: var(--green-bg);  border-left: 3px solid var(--green); }
+  .callout.warn   { background: var(--amber-bg);  border-left: 3px solid var(--amber); }
+  .callout.brand  { background: var(--brand-light); border-left: 3px solid var(--brand); }
+  .callout.purple { background: var(--purple-bg); border-left: 3px solid var(--purple); }
+  .callout strong { display: block; margin-bottom: 1mm; font-size: 9.5pt; }
+
+  /* ── CODE ── */
+  .code-block { background: #0b1526; color: #d4e0f7; font-family: 'Cascadia Code','Consolas',monospace; font-size: 7.5pt; padding: 4mm 5mm; border-radius: 4px; margin: 3mm 0 5mm; white-space: pre-wrap; break-inside: avoid; line-height: 1.6; }
+  .code-block .c { color: #6a7fa8; }
+  .code-block .k { color: #89d4f5; }
+  .code-block .s { color: #98e06b; }
+  .code-block .n { color: #f9c86a; }
+  code { background: var(--soft); border: 1px solid var(--line); font-family: 'Cascadia Code','Consolas',monospace; font-size: 7.5pt; padding: 0.5mm 1.5mm; border-radius: 2px; }
+
+  /* ── PHASE STEPS ── */
+  .phase-list { margin: 3mm 0 5mm; }
+  .phase-item { display: flex; gap: 4mm; margin-bottom: 4mm; }
+  .phase-num { flex-shrink: 0; width: 7mm; height: 7mm; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 7.5pt; font-weight: 800; margin-top: 0.5mm; }
+  .phase-num.brand { background: var(--brand); }
+  .phase-num.green { background: var(--green); }
+  .phase-body h4 { margin: 0 0 1mm; font-size: 9.5pt; font-weight: 700; color: var(--ink); }
+  .phase-body p  { margin: 0; font-size: 8.5pt; color: var(--muted); line-height: 1.55; }
+
+  /* ── TWO-COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 3mm 0 5mm; }
+  .two-col.wide { grid-template-columns: 1.3fr 1fr; }
+
+  /* ── RISK BANDS ── */
+  .band { display: flex; align-items: center; gap: 3mm; padding: 2.5mm 4mm; border-radius: 3px; margin-bottom: 2mm; font-size: 8.5pt; font-weight: 600; }
+  .band .dot { width: 3mm; height: 3mm; border-radius: 50%; flex-shrink: 0; }
+  .band.low      { background: #f0fdf4; }  .band.low .dot      { background: #22c55e; }
+  .band.medium   { background: #fefce8; }  .band.medium .dot   { background: #eab308; }
+  .band.high     { background: #fff7ed; }  .band.high .dot     { background: #f97316; }
+  .band.critical { background: #fff1f2; }  .band.critical .dot { background: #e11d48; }
+
+  /* ── TIMELINE ── */
+  .timeline { margin: 3mm 0 5mm; }
+  .tl-item { display: flex; gap: 4mm; padding-bottom: 5mm; position: relative; }
+  .tl-item::before { content:''; position:absolute; left:3.5mm; top:7mm; bottom:0; width:0.5mm; background:var(--line); }
+  .tl-item:last-child::before { display:none; }
+  .tl-dot { flex-shrink:0; width:7mm; height:7mm; border-radius:50%; background:var(--brand); display:flex; align-items:center; justify-content:center; color:white; font-size:7pt; font-weight:800; }
+  .tl-dot.blue { background:var(--blue); }
+  .tl-dot.green { background:var(--green); }
+  .tl-content h4 { font-size:9.5pt; font-weight:700; margin:0 0 1mm; }
+  .tl-content p  { font-size:8.5pt; color:var(--muted); margin:0; line-height:1.55; }
+
+  /* ── FOOTER ── */
+  .footer-note { margin-top: 8mm; padding-top: 4mm; border-top: 1px solid var(--line); font-size: 7.5pt; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* ── PAGE BREAKS ── */
+  .page-break { break-before: page; }
+  .no-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-eyebrow">NPN Team 47 · Full Project Report</div>
+  <h1>Predictive Financial<br/>Fraud Analytics<br/><span>using Machine Learning</span></h1>
+  <p class="cover-sub">
+    End-to-end documentation covering project inception, data engineering, model training,
+    real-time streaming architecture, full-stack deployment and operational readiness.
+    Every decision is traced to a measured result.
+  </p>
+  <div>
+    <span class="badge">XGBoost</span>
+    <span class="badge green">FastAPI</span>
+    <span class="badge blue">React 16</span>
+    <span class="badge">Supabase</span>
+    <span class="badge green">Vercel</span>
+    <span class="badge blue">Render</span>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><b>Project Version</b>v1.0.0 · Production-ready</div>
+    <div class="cover-meta-item"><b>Dataset</b>ULB Credit Card Fraud · 283,726 rows</div>
+    <div class="cover-meta-item"><b>Test PR-AUC</b>0.7629 · F1 0.750 · p95 latency 1.59 ms</div>
+    <div class="cover-meta-item"><b>Report Date</b>December 2026</div>
+    <div class="cover-meta-item"><b>GitHub</b>kalidandiinitish-git / predictive-financial-fraud-analytics-ml</div>
+    <div class="cover-meta-item"><b>Stack</b>Python 3.11 · Node 18 · PostgreSQL</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+══════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <div class="toc-entry"><span class="toc-num">01</span><span class="toc-title">Project Overview &amp; Objectives</span></div>
+  <div class="toc-entry"><span class="toc-num">02</span><span class="toc-title">Technology Stack</span></div>
+  <div class="toc-entry"><span class="toc-num">03</span><span class="toc-title">Repository &amp; Project Structure</span></div>
+  <div class="toc-entry"><span class="toc-num">04</span><span class="toc-title">Phase 1 — Dataset &amp; Data Engineering</span></div>
+  <div class="toc-sub">4.1 Dataset overview · 4.2 Cleaning pipeline · 4.3 Feature engineering · 4.4 Time-aware split</div>
+  <div class="toc-entry"><span class="toc-num">05</span><span class="toc-title">Phase 2 — Model Training &amp; Selection</span></div>
+  <div class="toc-sub">5.1 Candidates · 5.2 Comparison results · 5.3 Threshold tuning · 5.4 Final model metrics</div>
+  <div class="toc-entry"><span class="toc-num">06</span><span class="toc-title">Phase 3 — Streaming Architecture</span></div>
+  <div class="toc-sub">6.1 Why generators · 6.2 Processing loop · 6.3 Threading model · 6.4 Latency budget</div>
+  <div class="toc-entry"><span class="toc-num">07</span><span class="toc-title">Phase 4 — Risk Engine &amp; Account Aggregation</span></div>
+  <div class="toc-entry"><span class="toc-num">08</span><span class="toc-title">Phase 5 — FastAPI Backend</span></div>
+  <div class="toc-sub">8.1 API surface · 8.2 Authentication · 8.3 Key endpoints</div>
+  <div class="toc-entry"><span class="toc-num">09</span><span class="toc-title">Phase 6 — React Frontend Dashboard</span></div>
+  <div class="toc-sub">9.1 Pages · 9.2 State management · 9.3 Realtime integration</div>
+  <div class="toc-entry"><span class="toc-num">10</span><span class="toc-title">Phase 7 — Database Schema (Supabase)</span></div>
+  <div class="toc-entry"><span class="toc-num">11</span><span class="toc-title">Phase 8 — Deployment (Initial → Final)</span></div>
+  <div class="toc-sub">11.1 Local dev setup · 11.2 Supabase · 11.3 Render (backend) · 11.4 Vercel (frontend) · 11.5 Wiring</div>
+  <div class="toc-entry"><span class="toc-num">12</span><span class="toc-title">Phase 9 — CI/CD &amp; Operational Readiness</span></div>
+  <div class="toc-entry"><span class="toc-num">13</span><span class="toc-title">Branding &amp; Repository Rename</span></div>
+  <div class="toc-entry"><span class="toc-num">14</span><span class="toc-title">Final Measured Results</span></div>
+  <div class="toc-entry"><span class="toc-num">15</span><span class="toc-title">Limitations &amp; Future Work</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     01 · PROJECT OVERVIEW
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 01</div>
+  <h2>Project Overview &amp; Objectives</h2>
+  <p class="lead">
+    A production-shaped, three-tier fraud detection platform that processes card transactions one at
+    a time through a Python generator, scores each in under a millisecond, aggregates risk
+    at the account level, persists everything to Supabase Postgres and surfaces it live in a
+    React analyst dashboard.
+  </p>
+
+  <div class="callout brand">
+    <strong>Core Problem Statement</strong>
+    Credit card fraud detection traditionally relies on nightly batch jobs, introducing a lag of hours
+    between a fraudulent transaction and its detection. This project replaces that model with a
+    pseudo-streaming pipeline that scores every transaction the moment it arrives — individually,
+    sequentially, with a measured latency budget.
+  </div>
+
+  <h3>Primary Requirements</h3>
+  <div class="phase-list">
+    <div class="phase-item">
+      <div class="phase-num">1</div>
+      <div class="phase-body"><h4>Train on Historical Data</h4><p>Train and compare anomaly/fraud detection models on the ULB credit card transaction dataset using a chronological split that never leaks future data into training.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">2</div>
+      <div class="phase-body"><h4>Python Generator Streaming</h4><p>Use Python generators to replay the held-out test split one transaction at a time — never a vectorised batch, never loading the full set into memory at once.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num brand">3</div>
+      <div class="phase-body"><h4>Sub-50 ms Latency</h4><p>End-to-end model inference (feature build + preprocessor transform + XGBoost prediction) must complete in under 50 milliseconds per transaction.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">4</div>
+      <div class="phase-body"><h4>Risk Scoring &amp; Classification</h4><p>Map raw probabilities to a normalised risk score and four actionable bands: Low, Medium, High, Critical.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">5</div>
+      <div class="phase-body"><h4>Account-Level Risk Aggregation</h4><p>Track seven behavioural signals per account and escalate accounts that accumulate suspicious activity.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num green">6</div>
+      <div class="phase-body"><h4>Live Analyst Dashboard</h4><p>Serve a React dashboard showing the transaction feed, fraud alerts, account risk, model analytics and streaming controls — all updated in real time via Supabase Realtime.</p></div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">0.97</div><div class="lbl">Avg inference latency</div><div class="detail">ms per transaction</div></div>
+    <div class="stat-box"><div class="num">1.59</div><div class="lbl">p95 latency</div><div class="detail">Budget: 50 ms</div></div>
+    <div class="stat-box"><div class="num blue">0.7629</div><div class="lbl">Test PR-AUC</div><div class="detail">XGBoost, threshold 0.1842</div></div>
+    <div class="stat-box"><div class="num green">60/60</div><div class="lbl">Tests passing</div><div class="detail">pytest suite</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     02 · TECHNOLOGY STACK
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 02</div>
+  <h2>Technology Stack</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>ML Engine (Python)</h3>
+      <table>
+        <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+        <tr><td>Python</td><td>3.11.9</td><td>Runtime (pinned for Render)</td></tr>
+        <tr><td>scikit-learn</td><td>1.4.x</td><td>Preprocessing, random forest, logistic regression</td></tr>
+        <tr><td>XGBoost</td><td>2.1.3</td><td>Selected production model</td></tr>
+        <tr><td>pandas</td><td>2.2.x</td><td>Data loading and EDA</td></tr>
+        <tr><td>numpy</td><td>2.1.3</td><td>Numerical operations</td></tr>
+        <tr><td>FastAPI</td><td>0.115.x</td><td>REST API framework</td></tr>
+        <tr><td>Uvicorn</td><td>0.32.x</td><td>ASGI server (single worker)</td></tr>
+        <tr><td>supabase</td><td>2.11.0</td><td>Python Supabase client</td></tr>
+        <tr><td>joblib</td><td>1.4.x</td><td>Model serialisation</td></tr>
+        <tr><td>imbalanced-learn</td><td>0.12.x</td><td>SMOTE oversampling (opt-in)</td></tr>
+      </table>
+
+      <h3>Frontend (JavaScript)</h3>
+      <table>
+        <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+        <tr><td>React</td><td>16.14.0</td><td>UI framework (PRD requirement)</td></tr>
+        <tr><td>Vite</td><td>5.4.11</td><td>Build tool and dev server</td></tr>
+        <tr><td>Tailwind CSS</td><td>3.4.17</td><td>Utility-first styling</td></tr>
+        <tr><td>Recharts</td><td>2.12.7</td><td>PR curve, latency charts</td></tr>
+        <tr><td>React Router</td><td>5.3.4</td><td>Client-side routing</td></tr>
+        <tr><td>Axios</td><td>1.7.9</td><td>HTTP client with bearer token injection</td></tr>
+        <tr><td>@supabase/supabase-js</td><td>2.48.1</td><td>Auth + Realtime subscriptions</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Infrastructure</h3>
+      <table>
+        <tr><th>Service</th><th>Purpose</th></tr>
+        <tr><td>Supabase</td><td>Postgres, Auth, Realtime, Row Level Security</td></tr>
+        <tr><td>Render</td><td>Python API hosting (free tier, Singapore)</td></tr>
+        <tr><td>Vercel</td><td>React frontend hosting + CDN</td></tr>
+        <tr><td>GitHub</td><td>Source control, CI/CD (Actions)</td></tr>
+      </table>
+
+      <h3>DevOps &amp; Tooling</h3>
+      <table>
+        <tr><th>Tool</th><th>Purpose</th></tr>
+        <tr><td>pytest</td><td>60-test backend suite</td></tr>
+        <tr><td>GitHub Actions</td><td>CI on push (pytest + Vite build)</td></tr>
+        <tr><td>GitHub Actions keepalive</td><td>Pings Render every 10 min to prevent cold starts</td></tr>
+        <tr><td>render.yaml</td><td>Render blueprint (IaC for backend)</td></tr>
+        <tr><td>vercel.json</td><td>Vercel config (SPA rewrite, asset caching)</td></tr>
+        <tr><td>.gitattributes</td><td>Marks .joblib files as binary to survive cloning</td></tr>
+      </table>
+
+      <div class="callout info" style="margin-top:5mm">
+        <strong>Why React 16?</strong>
+        The PRD specifies React 16 as a hard constraint, so the classic JSX runtime is configured
+        in <code>vite.config.js</code> and every JSX file imports React explicitly.
+        The app uses <code>ReactDOM.render</code>, not <code>createRoot</code>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     03 · REPOSITORY STRUCTURE
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 03</div>
+  <h2>Repository &amp; Project Structure</h2>
+  <p class="lead">
+    GitHub: <strong>kalidandiinitish-git / predictive-financial-fraud-analytics-ml</strong><br/>
+    Originally named <code>npn-cognizant-team-47-</code>, renamed as part of the final rebranding.
+  </p>
+
+  <div class="two-col wide">
+    <div>
+      <div class="code-block"><span class="c"># Repository root</span>
+predictive-financial-fraud-analytics-ml/
+│
+├── <span class="n">frontend/</span>               <span class="c"># React 16 + Vite + Tailwind</span>
+│   ├── src/
+│   │   ├── pages/           <span class="c"># Landing, Login, 6 app pages</span>
+│   │   ├── components/
+│   │   │   ├── landing/     <span class="c"># Hero, sections, chrome</span>
+│   │   │   └── app/         <span class="c"># AppShell, StreamControls, charts</span>
+│   │   ├── context/         <span class="c"># AuthContext, StreamContext</span>
+│   │   ├── services/api.js  <span class="c"># Axios client + status tracking</span>
+│   │   ├── hooks/           <span class="c"># useDocumentTitle, useInterval</span>
+│   │   └── data/            <span class="c"># Landing page model facts</span>
+│   ├── vercel.json          <span class="c"># Framework preset + SPA rewrite</span>
+│   └── package.json
+│
+├── <span class="n">ml-engine/</span>              <span class="c"># Python detection engine</span>
+│   ├── src/
+│   │   ├── preprocessing/   <span class="c"># Loading, cleaning, split, scaling</span>
+│   │   ├── features/        <span class="c"># Feature engineering + identity</span>
+│   │   ├── training/        <span class="c"># Pipeline, evaluation, threshold</span>
+│   │   ├── inference/       <span class="c"># Single-tx predictor + latency</span>
+│   │   ├── streaming/       <span class="c"># Generator, processor, state</span>
+│   │   ├── risk/            <span class="c"># Risk bands + account engine</span>
+│   │   ├── persistence/     <span class="c"># Buffered Supabase writer</span>
+│   │   └── api/             <span class="c"># FastAPI app, schemas, auth</span>
+│   ├── models/              <span class="c"># fraud_model.joblib (778 KB)</span>
+│   ├── data/                <span class="c"># stream_test.csv (13.4 MB)</span>
+│   ├── tests/               <span class="c"># 60 pytest tests</span>
+│   └── requirements.txt
+│
+├── <span class="n">supabase/</span>
+│   ├── migrations/
+│   │   ├── 0001_init.sql    <span class="c"># 5 tables, RLS, auth trigger</span>
+│   │   └── 0002_investigations.sql
+│   └── seed/seed.sql        <span class="c"># Demo data</span>
+│
+├── <span class="n">docs/</span>
+│   ├── architecture.md
+│   ├── api.md
+│   ├── model-card.md
+│   ├── deployment.md
+│   └── PRD.json
+│
+├── <span class="n">.github/workflows/</span>
+│   ├── ci.yml               <span class="c"># pytest + Vite build</span>
+│   └── keepalive.yml        <span class="c"># Ping Render every 10 min</span>
+│
+├── render.yaml              <span class="c"># Render blueprint (IaC)</span>
+├── vercel.json              <span class="c"># Root Vercel config</span>
+└── .gitattributes           <span class="c"># Binary markers for .joblib</span></div>
+    </div>
+    <div>
+      <h3>Committed Artifacts</h3>
+      <p>Three runtime artifacts are committed directly because the 150 MB training CSV is not in the repo — training during Render's build step would have no data.</p>
+      <table>
+        <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
+        <tr><td><code>fraud_model.joblib</code></td><td>778 KB</td><td>Trained XGBoost model</td></tr>
+        <tr><td><code>preprocessor.joblib</code></td><td>2 KB</td><td>Fitted scaler + imputer</td></tr>
+        <tr><td><code>stream_test.csv</code></td><td>13.4 MB</td><td>42,560-row held-out split</td></tr>
+      </table>
+      <div class="callout warn">
+        <strong>.gitattributes binary marking</strong>
+        <code>*.joblib binary</code> and <code>data/*.csv -text</code> prevent Git from
+        corrupting the pickled model files with CRLF conversion on Windows clones.
+      </div>
+
+      <h3>Key Design Decisions</h3>
+      <div class="phase-list">
+        <div class="phase-item">
+          <div class="phase-num">A</div>
+          <div class="phase-body"><h4>Single Worker Required</h4><p>The stream runs on a background thread and keeps counters in memory. Multiple Uvicorn workers would each run an independent stream, splitting state. <code>--workers 1</code> is enforced in render.yaml.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">B</div>
+          <div class="phase-body"><h4>Legacy JWT API Keys</h4><p>supabase-js 2.48.1 sends the key as a Bearer token. New <code>sb_publishable_</code> keys are not JWTs and the gateway rejects them. Legacy <code>eyJ…</code> anon keys are required.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">C</div>
+          <div class="phase-body"><h4>CORS Origin Regex</h4><p>Vercel mints a new hostname on every deploy. An exact allow-list goes stale silently. A regex anchored to the project name prefix survives redeployments.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     04 · DATASET & DATA ENGINEERING
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 04</div>
+  <h2>Phase 1 — Dataset &amp; Data Engineering</h2>
+
+  <h3>4.1 Dataset Overview</h3>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">284,807</div><div class="lbl">Raw rows</div><div class="detail">2 days, European cardholders, Sept 2013</div></div>
+    <div class="stat-box"><div class="num">283,726</div><div class="lbl">Clean rows</div><div class="detail">After removing 1,081 duplicates</div></div>
+    <div class="stat-box"><div class="num blue">473</div><div class="lbl">Fraud cases</div><div class="detail">0.167% · 1 in 599 transactions</div></div>
+    <div class="stat-box"><div class="num">33</div><div class="lbl">Model features</div><div class="detail">V1–V28 + 5 derived</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>4.2 Cleaning Pipeline</h3>
+      <table>
+        <tr><th>Step</th><th>Action</th><th>Result</th></tr>
+        <tr><td>Load</td><td>Read <code>creditcard.csv</code></td><td>284,807 rows</td></tr>
+        <tr><td>Deduplication</td><td>Hash on all 30 columns</td><td>−1,081 rows</td></tr>
+        <tr><td>Missing values</td><td>Assert none; zero found</td><td>0 dropped</td></tr>
+        <tr><td>Out-of-range</td><td>Negative amounts removed</td><td>0 dropped</td></tr>
+        <tr><td>Output</td><td>283,726 clean rows</td><td>473 frauds (0.167%)</td></tr>
+      </table>
+
+      <h3>4.4 Time-Aware Split</h3>
+      <table>
+        <tr><th>Split</th><th>Rows</th><th>Frauds</th><th>Use</th></tr>
+        <tr class="highlight"><td>Train</td><td>198,608</td><td>366</td><td>Model training</td></tr>
+        <tr><td>Validation</td><td>42,558</td><td>55</td><td>Threshold tuning, model selection</td></tr>
+        <tr><td>Test</td><td>42,560</td><td>52</td><td>Final evaluation + live stream replay</td></tr>
+      </table>
+      <div class="callout good">
+        <strong>No shuffle. Never.</strong>
+        The split is strictly chronological by the <code>Time</code> column.
+        Shuffling would let the model see transactions from the same second as both train and test,
+        which inflates all metrics — especially under class imbalance.
+      </div>
+    </div>
+    <div>
+      <h3>4.3 Feature Engineering</h3>
+      <table>
+        <tr><th>Feature</th><th>Source</th><th>Notes</th></tr>
+        <tr><td>V1 … V28</td><td>Dataset</td><td>PCA components (anonymised)</td></tr>
+        <tr><td>amount</td><td>Dataset</td><td>Raw transaction amount</td></tr>
+        <tr><td>log_amount</td><td>Derived</td><td>log1p(amount) — right skew</td></tr>
+        <tr><td>seconds_of_day</td><td>Derived</td><td>Time mod 86400</td></tr>
+        <tr><td>hour_of_day</td><td>Derived</td><td>Cyclical pattern proxy</td></tr>
+        <tr><td>is_night</td><td>Derived</td><td>Binary: 22:00–06:00</td></tr>
+      </table>
+
+      <h4>Synthetic Identity Attributes</h4>
+      <p>The ULB dataset has no account, merchant or location fields — they are anonymised PCA components. <code>features/identity.py</code> derives a stable <code>account_id</code> from a blake2b hash of quantised PCA values. These attributes are <strong>never model inputs</strong> (enforced by test); they exist only for aggregation and display.</p>
+
+      <h4>Preprocessing</h4>
+      <p>Median imputation then standard scaling, fitted on the training split only and serialised to <code>preprocessor.joblib</code>. The same fitted object is loaded at serving time, preventing training–serving skew.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     05 · MODEL TRAINING & SELECTION
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 05</div>
+  <h2>Phase 2 — Model Training &amp; Selection</h2>
+
+  <h3>5.1 Candidates Trained</h3>
+  <p>Four detectors are trained and evaluated on every run. All use the same features, the same validation split, and the same evaluation harness.</p>
+
+  <table>
+    <tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th><th>Precision</th><th>Recall</th><th>p95 Latency</th><th>Fit Time</th></tr>
+    <tr><td>Random Forest</td><td>0.8715</td><td>0.9783</td><td>0.9375</td><td>0.8182</td><td>33.2 ms</td><td>44.0 s</td></tr>
+    <tr class="highlight"><td><strong>XGBoost (selected)</strong></td><td><strong>0.8472</strong></td><td><strong>0.9880</strong></td><td><strong>0.8824</strong></td><td><strong>0.8182</strong></td><td><strong>1.76 ms</strong></td><td><strong>4.8 s</strong></td></tr>
+    <tr><td>Logistic Regression</td><td>0.8414</td><td>0.9817</td><td>0.8431</td><td>0.7818</td><td>2.23 ms</td><td>1.1 s</td></tr>
+    <tr><td>Isolation Forest</td><td>0.0553</td><td>0.9541</td><td>0.0812</td><td>0.5273</td><td>6.13 ms</td><td>2.0 s</td></tr>
+  </table>
+
+  <div class="callout brand">
+    <strong>Why XGBoost and not Random Forest?</strong>
+    Selection applies a hard gate: p95 latency must be under 25 ms (2× headroom on the 50 ms budget).
+    Random Forest achieves the best PR-AUC (0.8715) but its p95 of 33.2 ms consumes two thirds of the
+    budget on an idle machine, leaving nothing for a loaded host. XGBoost gives up 0.024 PR-AUC and
+    runs <strong>19× faster</strong>.
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>5.2 Class Imbalance Handling</h3>
+      <p>Fraud is 0.167% of the dataset — 1 in 599 transactions. A model that predicts "never fraud" would score 99.88% accuracy. Four levers are applied:</p>
+      <table>
+        <tr><th>Lever</th><th>Status</th></tr>
+        <tr><td><code>scale_pos_weight</code></td><td>On by default (XGBoost)</td></tr>
+        <tr><td>Threshold tuning</td><td>On by default</td></tr>
+        <tr><td>PR-first evaluation</td><td>On by default (accuracy not reported)</td></tr>
+        <tr><td>SMOTE oversampling</td><td>Opt-in <code>--smote</code></td></tr>
+        <tr><td>Random undersampling</td><td>Opt-in <code>--undersample</code></td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>5.3 Threshold Tuning</h3>
+      <p>Instead of using the default 0.5 threshold, the optimal threshold is found by scanning the precision-recall curve on the validation split:</p>
+      <div class="code-block"><span class="c"># Strategy: maximise F2 with a precision floor</span>
+<span class="n">objective</span> = maximise F2(precision, recall)
+<span class="k">subject to</span>: precision >= 0.50
+
+<span class="c"># Result on validation split</span>
+threshold = 0.1842
+precision = 0.8824
+recall    = 0.8182
+F2        = 0.8264</div>
+      <p>F2 weights recall twice as heavily as precision because missing a fraud is more costly than a false alarm. The precision floor prevents flooding the analyst queue.</p>
+    </div>
+  </div>
+
+  <h3>5.4 Final Model Performance — Test Split</h3>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">0.7629</div><div class="lbl">Test PR-AUC</div><div class="detail">Primary metric</div></div>
+    <div class="stat-box"><div class="num">0.9737</div><div class="lbl">Test ROC-AUC</div><div class="detail">Secondary metric</div></div>
+    <div class="stat-box"><div class="num">0.750</div><div class="lbl">Precision / Recall / F1</div><div class="detail">All equal at tuned threshold</div></div>
+    <div class="stat-box"><div class="num blue">39/52</div><div class="lbl">Frauds caught</div><div class="detail">13 missed · 13 false alarms</div></div>
+  </div>
+
+  <div class="callout info">
+    <strong>Confusion Matrix (Test Split — 42,560 transactions)</strong>
+    True Positives: 39 &nbsp;|&nbsp; False Positives: 13 &nbsp;|&nbsp; False Negatives: 13 &nbsp;|&nbsp; True Negatives: 42,495<br/>
+    False positive rate: 0.0003 (13 false alarms out of 42,508 legitimate transactions). One analyst dismisses 13 false alarms to catch 39 real frauds.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     06 · STREAMING ARCHITECTURE
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 06</div>
+  <h2>Phase 3 — Streaming Architecture</h2>
+
+  <div class="callout good">
+    <strong>The core technical contribution</strong>
+    Every transaction is consumed from a Python generator and processed individually before the
+    next one is read. This is not a simulation of streaming — the memory footprint stays flat,
+    per-transaction latency is measurable, and the stream can be stopped cleanly mid-file.
+  </div>
+
+  <h3>6.1 Why a Generator, Not a DataFrame</h3>
+  <div class="two-col">
+    <div>
+      <table>
+        <tr><th></th><th>Generator (this project)</th><th>DataFrame batch</th></tr>
+        <tr><td>Memory</td><td>Flat — one row in memory</td><td>Full test set loaded (42K rows)</td></tr>
+        <tr><td>Latency</td><td>Measurable per transaction</td><td>Amortised across batch</td></tr>
+        <tr><td>Stop support</td><td>Clean mid-file stop</td><td>All-or-nothing</td></tr>
+        <tr><td>Scalability</td><td>Unbounded stream size</td><td>Bounded by RAM</td></tr>
+        <tr><td>Realism</td><td>True one-event-at-a-time</td><td>Batch job in disguise</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="code-block"><span class="c"># ml-engine/src/streaming/generator.py</span>
+<span class="k">def</span> <span class="n">transaction_stream</span>(path, skip=0, limit=None, 
+                        should_stop=None):
+    <span class="s">"""Yield one TransactionEvent per row."""</span>
+    <span class="k">with</span> open(path, newline=<span class="s">""</span>) <span class="k">as</span> fh:
+        reader = csv.DictReader(fh)
+        count = 0
+        <span class="k">for</span> row <span class="k">in</span> reader:
+            <span class="k">if</span> count < skip:
+                count += 1; <span class="k">continue</span>
+            <span class="k">if</span> should_stop <span class="k">and</span> should_stop():
+                <span class="k">return</span>  <span class="c"># clean stop</span>
+            <span class="k">yield</span> _parse_row(row)
+            count += 1
+            <span class="k">if</span> limit <span class="k">and</span> count >= skip + limit:
+                <span class="k">return</span></div>
+      <p style="font-size:8pt;color:var(--muted)">Test <code>test_no_batch_read_happens</code> asserts laziness: consuming 3 events must parse exactly 3 rows from the CSV reader.</p>
+    </div>
+  </div>
+
+  <h3>6.2 Processing Loop (per transaction)</h3>
+  <div class="phase-list">
+    <div class="phase-item">
+      <div class="phase-num">1</div>
+      <div class="phase-body"><h4>Yield from generator</h4><p><code>transaction_stream</code> yields one <code>TransactionEvent</code> from csv.DictReader. No DataFrame, no batch.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">2</div>
+      <div class="phase-body"><h4>Validate</h4><p><code>validate_record</code> rejects malformed rows. The stream logs, increments <code>invalid_records</code> and continues — a bad row never kills the stream.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num brand">3</div>
+      <div class="phase-body"><h4>Predict (timed)</h4><p><code>FraudPredictor.predict</code> builds the 33-feature vector, runs the preprocessor transform, calls XGBoost inference. Only this step is timed.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">4</div>
+      <div class="phase-body"><h4>Score &amp; map band</h4><p><code>assess</code> rescales the raw probability to a risk score and maps it to Low / Medium / High / Critical.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num">5</div>
+      <div class="phase-body"><h4>Update account</h4><p><code>AccountRiskEngine.update</code> folds the transaction into the account's behavioural profile and re-computes the account risk score.</p></div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-num green">6</div>
+      <div class="phase-body"><h4>Persist (async)</h4><p>The scored row is queued for <code>SupabaseWriter</code> on a separate thread. Network latency never counts against the 50 ms inference budget.</p></div>
+    </div>
+  </div>
+
+  <h3>6.3 Threading Model</h3>
+  <table>
+    <tr><th>Thread</th><th>Role</th><th>Notes</th></tr>
+    <tr><td>Uvicorn worker</td><td>Serve HTTP requests</td><td>Single worker; must not share stream state</td></tr>
+    <tr><td><code>pseudo-stream</code></td><td>Generator loop</td><td>One per process; guarded by a re-entrant lock</td></tr>
+    <tr><td><code>supabase-writer</code></td><td>Drain queue → Supabase</td><td>Bounded queue (10,000 rows); drops with warning when full</td></tr>
+  </table>
+
+  <h3>6.4 Latency Budget</h3>
+  <table>
+    <tr><th>Stage</th><th>Cost</th></tr>
+    <tr><td>Feature vector construction</td><td>~0.05 ms</td></tr>
+    <tr><td>Preprocessor transform (impute + scale)</td><td>~0.15 ms</td></tr>
+    <tr><td>XGBoost inference</td><td>~0.75 ms</td></tr>
+    <tr class="highlight"><td><strong>Total average</strong></td><td><strong>0.97 ms</strong></td></tr>
+    <tr><td>p95 / p99</td><td>1.59 ms / 1.93 ms</td></tr>
+    <tr><td>Budget (PRD)</td><td>50 ms</td></tr>
+    <tr><td>Headroom</td><td>96% unused</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     07 · RISK ENGINE
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 07</div>
+  <h2>Phase 4 — Risk Engine &amp; Account Aggregation</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Risk Score Mapping</h3>
+      <p>Raw XGBoost probabilities are not comparable to fixed band edges (the model is trained with class weighting, so its output scale differs from a balanced model). Probabilities are rescaled piecewise-linearly:</p>
+      <ul style="margin:3mm 0 4mm 5mm;font-size:9pt;line-height:1.8">
+        <li>p = 0 → risk score = 0.00</li>
+        <li>p = threshold (0.1842) → risk score = 0.70 (start of High band)</li>
+        <li>p = 1 → risk score = 1.00</li>
+      </ul>
+      <p>The mapping is strictly monotonic — the ranking of transactions is unchanged. Any transaction the model would flag always lands in High or Critical.</p>
+
+      <h3>Risk Bands</h3>
+      <div class="band low"><div class="dot"></div><strong>Low &nbsp; 0.00–0.39</strong> &nbsp;— Allow</div>
+      <div class="band medium"><div class="dot"></div><strong>Medium &nbsp; 0.40–0.69</strong> &nbsp;— Monitor</div>
+      <div class="band high"><div class="dot"></div><strong>High &nbsp; 0.70–0.89</strong> &nbsp;— Flag</div>
+      <div class="band critical"><div class="dot"></div><strong>Critical &nbsp; 0.90–1.00</strong> &nbsp;— Alert and Investigate</div>
+    </div>
+    <div>
+      <h3>Account Risk Engine</h3>
+      <p>Seven behavioural signals are computed per account and combined into a weighted account risk score. The account escalates when the score crosses 0.70 (High) or 0.90 (Critical).</p>
+      <table>
+        <tr><th>Signal</th><th>What it measures</th></tr>
+        <tr><td>Suspicious ratio</td><td>Fraction of this account's transactions flagged</td></tr>
+        <tr><td>Average risk</td><td>Mean risk score across all transactions</td></tr>
+        <tr><td>Maximum risk</td><td>Highest single transaction score</td></tr>
+        <tr><td>Velocity</td><td>Transaction rate in the last hour</td></tr>
+        <tr><td>High-value ratio</td><td>Fraction of transactions above amount threshold</td></tr>
+        <tr><td>Geo anomaly</td><td>Spread of derived location values</td></tr>
+        <tr><td>Merchant anomaly</td><td>Concentration on unusual merchant categories</td></tr>
+      </table>
+      <div class="callout info">
+        <strong>Synthetic signals, real mechanism</strong>
+        Account IDs, merchants and locations are derived from PCA hashes (the dataset is anonymised).
+        The aggregation logic and escalation mechanism are correct — the input signals would simply
+        come from real account history in production.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     08 · FASTAPI BACKEND
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 08</div>
+  <h2>Phase 5 — FastAPI Detection Engine</h2>
+
+  <h3>8.1 API Surface Summary</h3>
+  <table>
+    <tr><th>Endpoint</th><th>Method</th><th>Purpose</th><th>Auth</th></tr>
+    <tr><td><code>/api/health</code></td><td>GET</td><td>Readiness, model loaded status, uptime</td><td>Public</td></tr>
+    <tr><td><code>/api/predict</code></td><td>POST</td><td>Score a single transaction on demand</td><td>Required</td></tr>
+    <tr><td><code>/api/stream/start</code></td><td>POST</td><td>Start the pseudo-stream</td><td>Required</td></tr>
+    <tr><td><code>/api/stream/stop</code></td><td>POST</td><td>Stop the stream gracefully</td><td>Required</td></tr>
+    <tr><td><code>/api/stream/status</code></td><td>GET</td><td>Counters, throughput, error state</td><td>Required</td></tr>
+    <tr><td><code>/api/metrics</code></td><td>GET</td><td>All dashboard widget data in one call</td><td>Required</td></tr>
+    <tr><td><code>/api/transactions/recent</code></td><td>GET</td><td>Latest N scored transactions</td><td>Required</td></tr>
+    <tr><td><code>/api/alerts</code></td><td>GET</td><td>High/critical alerts</td><td>Required</td></tr>
+    <tr><td><code>/api/alerts/{id}</code></td><td>PATCH</td><td>Update alert status (open/investigating/resolved)</td><td>Required</td></tr>
+    <tr><td><code>/api/accounts/high-risk</code></td><td>GET</td><td>Accounts above a risk threshold</td><td>Required</td></tr>
+    <tr><td><code>/api/model</code></td><td>GET</td><td>Full model metadata + live quality metrics</td><td>Required</td></tr>
+    <tr><td><code>/api/dataset/info</code></td><td>GET</td><td>Dataset profile + fraud index</td><td>Required</td></tr>
+    <tr><td><code>/api/dataset/upload</code></td><td>POST</td><td>Upload custom CSV (max 250 MB)</td><td>Required</td></tr>
+    <tr><td><code>/api/investigations</code></td><td>GET/PATCH</td><td>Investigation workbench</td><td>Required</td></tr>
+  </table>
+
+  <h3>8.2 Authentication</h3>
+  <div class="two-col">
+    <div>
+      <p>Every protected route requires a Supabase access token in the <code>Authorization: Bearer</code> header. The engine verifies it against <code>GET {SUPABASE_URL}/auth/v1/user</code> and caches results for 60 seconds.</p>
+      <table>
+        <tr><th>REQUIRE_AUTH</th><th>Supabase set</th><th>Result</th></tr>
+        <tr><td>true</td><td>yes</td><td>Tokens verified; 401 on failure</td></tr>
+        <tr><td>true</td><td>no</td><td>Allowed + warning (cannot verify)</td></tr>
+        <tr><td>false</td><td>either</td><td>No auth — local dev only</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="callout warn">
+        <strong>CORS is enforced by regex</strong>
+        The <code>CORS_ORIGIN_REGEX</code> environment variable controls which origins are
+        permitted. The default matches <code>predictive-financial-fraud-analytics-ml*.vercel.app</code>
+        and localhost, so a new Vercel deployment URL is allowed automatically without a code change.
+      </div>
+      <div class="callout good">
+        <strong>Service-role key isolation</strong>
+        The Supabase service-role key is used only by the writer thread to insert rows.
+        It never touches the FastAPI request path and must never appear in the frontend.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     09 · FRONTEND
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 09</div>
+  <h2>Phase 6 — React Frontend Dashboard</h2>
+
+  <h3>9.1 Pages</h3>
+  <table>
+    <tr><th>Route</th><th>Page</th><th>Key Capabilities</th></tr>
+    <tr><td><code>/</code></td><td>Landing</td><td>Hero, performance numbers, risk model, how-it-works, CTA — public, no auth</td></tr>
+    <tr><td><code>/login</code></td><td>Login</td><td>Supabase email/password auth, sign-up, session management</td></tr>
+    <tr><td><code>/app</code></td><td>Dashboard (Overview)</td><td>Transaction count, fraud rate, latency, risk distribution, timeline chart</td></tr>
+    <tr><td><code>/app/monitor</code></td><td>Live Monitor</td><td>Real-time transaction feed, risk score per row, latency column, row detail panel</td></tr>
+    <tr><td><code>/app/alerts</code></td><td>Fraud Alerts</td><td>High/critical alert queue, status workflow (open → investigating → resolved)</td></tr>
+    <tr><td><code>/app/accounts</code></td><td>Accounts</td><td>High-risk account list, 7-signal breakdown, account transaction history</td></tr>
+    <tr><td><code>/app/analytics</code></td><td>Model Analytics</td><td>PR curve, confusion matrix, candidate comparison table, threshold visualiser</td></tr>
+    <tr><td><code>/app/dataset</code></td><td>Dataset &amp; Stream</td><td>EDA profile, class imbalance chart, fraud index, stream start/stop controls, CSV upload</td></tr>
+    <tr><td><code>/app/investigations</code></td><td>Investigations</td><td>Case workbench, assignment, notes, resolution workflow</td></tr>
+  </table>
+
+  <h3>9.2 State Management</h3>
+  <div class="two-col">
+    <div>
+      <p><strong>StreamContext</strong> is the single source of all dashboard data:</p>
+      <div class="phase-list">
+        <div class="phase-item">
+          <div class="phase-num">P</div>
+          <div class="phase-body"><h4>Polling</h4><p>Every 2 s while stream runs, 8 s when idle. Hits <code>/api/metrics</code>, <code>/api/transactions/recent</code>, <code>/api/alerts</code>, <code>/api/accounts/high-risk</code>.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num brand">R</div>
+          <div class="phase-body"><h4>Realtime</h4><p>Supabase Realtime subscription on <code>transactions</code>, <code>fraud_alerts</code>, <code>account_risk</code>. Rows merged by primary key — no duplicates when both polling and push deliver the same row.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num green">F</div>
+          <div class="phase-body"><h4>Fallback</h4><p>When Supabase is not configured, Realtime is skipped and the dashboard runs on polling alone against the local engine.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Engine Status Tracking</h4>
+      <p><code>services/api.js</code> tracks whether the detection engine is reachable and exposes it through a subscription API:</p>
+      <table>
+        <tr><th>Status</th><th>Meaning</th></tr>
+        <tr><td><code>null</code></td><td>No request completed yet (starting / cold boot)</td></tr>
+        <tr><td><code>true</code></td><td>Last request reached the engine</td></tr>
+        <tr><td><code>false</code></td><td>Last request failed</td></tr>
+      </table>
+      <div class="callout info">
+        <strong>Cold-start grace period</strong>
+        Render free tier takes ~50 s to cold-boot. The first timeout is held as
+        "not answered yet" (null) for 90 s instead of immediately reporting failure —
+        preventing a spurious "engine unreachable" banner while the host is waking.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     10 · DATABASE SCHEMA
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 10</div>
+  <h2>Phase 7 — Database Schema (Supabase)</h2>
+
+  <h3>Five Core Tables</h3>
+  <table>
+    <tr><th>Table</th><th>Primary Key</th><th>Key Columns</th><th>Purpose</th></tr>
+    <tr><td><code>transactions</code></td><td>transaction_ref</td><td>model_score, risk_score, risk_level, decision, is_fraud, inference_latency_ms, account_id</td><td>Every scored transaction from the stream</td></tr>
+    <tr><td><code>fraud_alerts</code></td><td>transaction_id</td><td>risk_level, status (open/investigating/resolved/dismissed), account_id</td><td>High/critical transactions requiring action</td></tr>
+    <tr><td><code>account_risk</code></td><td>account_id</td><td>risk_score, risk_level, transaction_count, suspicious_count, 7 signal columns</td><td>Live account risk state, updated per transaction</td></tr>
+    <tr><td><code>model_metrics</code></td><td>id (uuid)</td><td>model_name, threshold, pr_auc, roc_auc, precision, recall, f1, trained_at</td><td>Evaluation run history</td></tr>
+    <tr><td><code>investigation_cases</code></td><td>case_id</td><td>alert_id, assignee, status, resolution, notes (jsonb)</td><td>Investigation workbench cases</td></tr>
+  </table>
+
+  <h3>Security</h3>
+  <div class="two-col">
+    <div>
+      <table>
+        <tr><th>Control</th><th>Detail</th></tr>
+        <tr><td>Row Level Security</td><td>Enabled on all 5 tables</td></tr>
+        <tr><td>Read access</td><td><code>authenticated</code> role can SELECT</td></tr>
+        <tr><td>Write access</td><td>Only <code>service_role</code> (ML engine) can INSERT/UPDATE</td></tr>
+        <tr><td>Alert status</td><td>Column-level grant: <code>authenticated</code> can UPDATE <code>status</code> only</td></tr>
+        <tr><td>Auth trigger</td><td><code>on_auth_user_created</code> wires Supabase Auth to profiles</td></tr>
+        <tr><td>Realtime</td><td><code>transactions</code>, <code>fraud_alerts</code>, <code>account_risk</code> added to publication</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="callout good">
+        <strong>Migrations</strong>
+        <code>supabase/migrations/0001_init.sql</code> — 5 tables, RLS policies, grants, auth trigger, Realtime publication setup. Must be run in Supabase SQL Editor before the first stream.<br/><br/>
+        <code>supabase/migrations/0002_investigations.sql</code> — Investigation workbench tables and policies.
+      </div>
+      <div class="callout warn">
+        <strong>⚠ Critical first-deploy step</strong>
+        Until <code>0001_init.sql</code> is executed, all five tables return
+        <code>PGRST205 "Could not find table in schema cache"</code>. The auth system
+        works (the anon key is valid) but no data can be read or written.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     11 · DEPLOYMENT
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 11</div>
+  <h2>Phase 8 — Deployment: Initial → Final Stage</h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-content">
+        <h4>Local Development Environment</h4>
+        <p>Python venv + pip install · Node 18 + npm install · <code>.env</code> + <code>.env.local</code> for secrets · Backend on port 8000 · Frontend on port 5173</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot blue">2</div>
+      <div class="tl-content">
+        <h4>Git Repository Initialised</h4>
+        <p>GitHub repo created as <code>npn-cognizant-team-47-</code> · 175 files committed · <code>.gitignore</code> excludes .env, node_modules, the 150 MB training CSV · Runtime artifacts committed with <code>.gitattributes</code> binary marking</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green">3</div>
+      <div class="tl-content">
+        <h4>Supabase Project Created</h4>
+        <p>Project ref: <code>tppwtosqxbmegrsazjpd</code> · URL + legacy anon key (JWT) added to both env files · Migration SQL must be run manually in SQL Editor to create the 5 tables</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">4</div>
+      <div class="tl-content">
+        <h4>Deployment Configs Written &amp; Committed</h4>
+        <p><code>render.yaml</code> — Render blueprint (rootDir: ml-engine, Python 3.11.9, single worker, health check, all env vars except secrets) · <code>vercel.json</code> (root) — builds frontend/ subdirectory, SPA rewrite · <code>frontend/vercel.json</code> — Vite preset, asset caching headers</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot blue">5</div>
+      <div class="tl-content">
+        <h4>Render Deployment (Backend)</h4>
+        <p>New → Blueprint → pick repo · Render reads render.yaml and builds ml-engine/ · Service name: <code>fraudstream-ai-engine-0t6q</code> (Render-generated slug) · Live URL: <code>https://fraudstream-ai-engine-0t6q.onrender.com</code> · Must set SUPABASE_SERVICE_ROLE_KEY manually (not stored in git)</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green">6</div>
+      <div class="tl-content">
+        <h4>Vercel Deployment (Frontend)</h4>
+        <p>Import repo · Set Root Directory = <code>frontend</code> · Add env vars: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_API_URL (Render URL), VITE_DEMO_MODE=false · Vercel project name: <code>predictive-financial-fraud-analytics-ml</code></p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot brand">7</div>
+      <div class="tl-content">
+        <h4>Wiring: CORS + API URL</h4>
+        <p>Set <code>CORS_ORIGINS</code> on Render = exact Vercel URL (e.g. <code>https://predictive-financial-fraud-analytics-ml.vercel.app</code>) · Redeploy Render · The CORS regex already allows all <code>predictive-financial-fraud-analytics-ml*.vercel.app</code> hosts automatically</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green">8</div>
+      <div class="tl-content">
+        <h4>Repo Renamed + Full Rebrand</h4>
+        <p>GitHub repo renamed from <code>npn-cognizant-team-47-</code> to <code>predictive-financial-fraud-analytics-ml</code> · All user-facing titles, HTML meta, document.title, aria-labels, wordmark, footer, API title, CORS regex, test origins updated · Pushed as commit <code>1c1cfbe</code></p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Environment Variables Reference</h3>
+  <div class="two-col">
+    <div>
+      <h4>Backend (Render / ml-engine/.env)</h4>
+      <table>
+        <tr><th>Variable</th><th>Value / Source</th></tr>
+        <tr><td>SUPABASE_URL</td><td>https://tppwtosqxbmegrsazjpd.supabase.co</td></tr>
+        <tr><td>SUPABASE_ANON_KEY</td><td>Legacy JWT (eyJ…) from Supabase Settings → API Keys</td></tr>
+        <tr><td>SUPABASE_SERVICE_ROLE_KEY</td><td>Secret — set in Render dashboard only, never committed</td></tr>
+        <tr><td>MODEL_PATH</td><td>models/fraud_model.joblib</td></tr>
+        <tr><td>PREPROCESSOR_PATH</td><td>models/preprocessor.joblib</td></tr>
+        <tr><td>STREAM_DATA_PATH</td><td>data/stream_test.csv</td></tr>
+        <tr><td>REQUIRE_AUTH</td><td>true</td></tr>
+        <tr><td>CORS_ORIGINS</td><td>https://predictive-financial-fraud-analytics-ml.vercel.app</td></tr>
+        <tr><td>STREAM_DELAY_MS</td><td>120</td></tr>
+        <tr><td>STREAM_AUTOSTART</td><td>true (auto-restarts after Render sleep)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>Frontend (Vercel / .env.local)</h4>
+      <table>
+        <tr><th>Variable</th><th>Value</th></tr>
+        <tr><td>VITE_SUPABASE_URL</td><td>https://tppwtosqxbmegrsazjpd.supabase.co</td></tr>
+        <tr><td>VITE_SUPABASE_ANON_KEY</td><td>Legacy JWT anon key</td></tr>
+        <tr><td>VITE_API_URL</td><td>Render service URL</td></tr>
+        <tr><td>VITE_DEMO_MODE</td><td>false (production)</td></tr>
+      </table>
+      <div class="callout warn" style="margin-top:4mm">
+        <strong>Key type matters</strong>
+        supabase-js 2.48.1 sends the key as <code>Authorization: Bearer</code>.
+        New-format <code>sb_publishable_</code> keys are not JWTs and are rejected
+        by the gateway. Only legacy <code>eyJ…</code> JWT keys work.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     12 · CI / CD & OPERATIONS
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 12</div>
+  <h2>Phase 9 — CI/CD &amp; Operational Readiness</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>GitHub Actions — CI</h3>
+      <p>Runs on every push and pull request to <code>main</code>:</p>
+      <div class="code-block"><span class="c"># .github/workflows/ci.yml</span>
+jobs:
+  test:
+    - <span class="k">pip install</span> -r requirements.txt
+    - <span class="k">pytest</span> ml-engine/tests/
+      <span class="c"># Tests needing trained artifacts</span>
+      <span class="c"># skip automatically (no CSV in repo)</span>
+
+  build-frontend:
+    - <span class="k">npm install</span>
+    - <span class="k">npm run build</span>
+      <span class="c"># Vite build must succeed; 992 modules</span></div>
+
+      <h3>GitHub Actions — Keepalive</h3>
+      <p>Render free tier stops the instance after ~15 minutes idle. The keepalive workflow pings <code>/api/health</code> every 10 minutes during demo hours (06:30–23:29 IST = 01:00–17:59 UTC).</p>
+      <div class="callout info">
+        <strong>Why not 24/7?</strong>
+        Render free tier bills instance-hours across the workspace. 24/7 polling spends ~720 of 750
+        monthly hours on an idle engine. Restricting to demo hours costs one cold boot per day
+        and preserves headroom for the actual demo.
+      </div>
+    </div>
+    <div>
+      <h3>Reliability Characteristics</h3>
+      <table>
+        <tr><th>Failure</th><th>Behaviour</th></tr>
+        <tr><td>Malformed CSV row</td><td>Logged, counted, stream continues</td></tr>
+        <tr><td>Model artifacts missing</td><td>503 with training command; no fake scores</td></tr>
+        <tr><td>Supabase unreachable</td><td>Writer logs, keeps serving from memory</td></tr>
+        <tr><td>Supabase not configured</td><td>Writer becomes no-op; dashboard polls</td></tr>
+        <tr><td>Realtime drops</td><td>Dashboard shows retry status, keeps polling</td></tr>
+        <tr><td>Stop requested</td><td>Generator checks callback before each event; clean return</td></tr>
+        <tr><td>Render cold start (~50 s)</td><td>STREAM_AUTOSTART restores the stream; cold-start grace in frontend</td></tr>
+      </table>
+
+      <h3>Smoke Test Checklist</h3>
+      <div class="phase-list">
+        <div class="phase-item"><div class="phase-num green">✓</div><div class="phase-body"><h4>GET /api/health</h4><p>Returns <code>model_loaded: true</code> and <code>status: "ok"</code></p></div></div>
+        <div class="phase-item"><div class="phase-num green">✓</div><div class="phase-body"><h4>GET /api/metrics (no token)</h4><p>Returns 401 — proves REQUIRE_AUTH is enforced</p></div></div>
+        <div class="phase-item"><div class="phase-num green">✓</div><div class="phase-body"><h4>Sign in via browser</h4><p>Redirect to /app confirms Supabase Auth is working</p></div></div>
+        <div class="phase-item"><div class="phase-num green">✓</div><div class="phase-body"><h4>Start stream, watch monitor</h4><p>Rows arrive ~8/s; risk scores and latency visible per row</p></div></div>
+        <div class="phase-item"><div class="phase-num green">✓</div><div class="phase-body"><h4>Check Supabase table editor</h4><p>transactions table filling; account_risk updating</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     13 · BRANDING & RENAME
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 13</div>
+  <h2>Branding &amp; Repository Rename</h2>
+
+  <p class="lead">The project was originally named "FraudStream AI" and hosted at <code>npn-cognizant-team-47-</code>. All user-facing references were updated to the official title.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Files Updated</h3>
+      <table>
+        <tr><th>File</th><th>Change</th></tr>
+        <tr><td><code>frontend/index.html</code></td><td>Page &lt;title&gt; + meta description</td></tr>
+        <tr><td><code>frontend/src/hooks/useDocumentTitle.js</code></td><td>Dynamic page titles throughout the app</td></tr>
+        <tr><td><code>frontend/src/components/Icons.jsx</code></td><td>Wordmark — two-line header logo text</td></tr>
+        <tr><td><code>frontend/src/components/landing/SiteChrome.jsx</code></td><td>Header aria-label, footer brand block</td></tr>
+        <tr><td><code>frontend/src/components/landing/HeroPreview.jsx</code></td><td>Fake browser bar domain</td></tr>
+        <tr><td><code>frontend/src/components/app/AppShell.jsx</code></td><td>Sidebar logo text</td></tr>
+        <tr><td><code>ml-engine/src/config.py</code></td><td>CORS regex updated to new Vercel domain</td></tr>
+        <tr><td><code>ml-engine/tests/test_api.py</code></td><td>DASHBOARD_ORIGINS list updated</td></tr>
+        <tr><td><code>ml-engine/src/api/main.py</code></td><td>FastAPI app title</td></tr>
+        <tr><td>READMEs, docs, SQL, tools</td><td>Comment headers and titles</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>What Was Preserved</h3>
+      <div class="callout info">
+        Internal identifiers that affect functionality were left unchanged:<br/><br/>
+        • Package names (<code>fraudstream-ai-frontend</code>) — npm internal only<br/>
+        • Render service slug (<code>fraudstream-ai-engine-0t6q</code>) — the live hostname<br/>
+        • Supabase channel name (<code>fraudstream-live</code>) — internal Realtime channel<br/>
+        • Storage key (<code>fraudstream.demo-session</code>) — localStorage key<br/>
+        • Folder name (<code>fraudstream-ai/</code>) — local directory
+      </div>
+      <h3>Git History</h3>
+      <table>
+        <tr><th>Commit</th><th>Change</th></tr>
+        <tr><td><code>808de51</code></td><td>Initial + deployment configs</td></tr>
+        <tr><td><code>73bcc82</code></td><td>Rebrand — all user-facing titles</td></tr>
+        <tr><td><code>f248d67</code></td><td>Domain update to predictive-financial-fraud-analytics-ml</td></tr>
+        <tr><td><code>1c1cfbe</code></td><td>UI — full title in header, footer and sidebar</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     14 · FINAL RESULTS
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 14</div>
+  <h2>Final Measured Results</h2>
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">0.7629</div><div class="lbl">Test PR-AUC</div><div class="detail">Primary quality metric</div></div>
+    <div class="stat-box"><div class="num">0.9737</div><div class="lbl">Test ROC-AUC</div><div class="detail">Secondary metric</div></div>
+    <div class="stat-box"><div class="num">0.750</div><div class="lbl">Precision / Recall / F1</div><div class="detail">At threshold 0.1842</div></div>
+    <div class="stat-box"><div class="num blue">39/52</div><div class="lbl">Frauds caught</div><div class="detail">In 42,560 test transactions</div></div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">0.97 ms</div><div class="lbl">Avg inference latency</div><div class="detail">Budget: 50 ms</div></div>
+    <div class="stat-box"><div class="num">1.59 ms</div><div class="lbl">p95 latency</div><div class="detail">19× inside budget</div></div>
+    <div class="stat-box"><div class="num green">60/60</div><div class="lbl">Tests passing</div><div class="detail">pytest · all green</div></div>
+    <div class="stat-box"><div class="num">~8/s</div><div class="lbl">Stream throughput</div><div class="detail">At 120 ms delay setting</div></div>
+  </div>
+
+  <h3>End-to-End Flow Summary</h3>
+  <div class="callout good">
+    <strong>Verified working, locally:</strong>
+    Backend on <code>http://127.0.0.1:8000</code> — model loaded (xgboost v1.0.0, threshold 0.1842), /api/health returns <code>status: ok</code> ·
+    Frontend on <code>http://127.0.0.1:5173</code> — Vite ready in 915 ms, all 992 modules bundled ·
+    60/60 pytest tests passing · Vite production build succeeds
+  </div>
+
+  <h3>Requirement Compliance</h3>
+  <table>
+    <tr><th>Requirement</th><th>Status</th><th>Evidence</th></tr>
+    <tr><td>Train on historical data</td><td>✅ Complete</td><td>XGBoost trained on 198,608 rows, evaluated on 42,560</td></tr>
+    <tr><td>Python generator streaming</td><td>✅ Complete</td><td><code>transaction_stream</code> + <code>test_no_batch_read_happens</code></td></tr>
+    <tr><td>Sub-50 ms latency</td><td>✅ Complete</td><td>p99 = 1.93 ms (3% of budget)</td></tr>
+    <tr><td>Risk scoring + bands</td><td>✅ Complete</td><td>4 bands, piecewise-linear mapping, monotonic</td></tr>
+    <tr><td>Account-level risk</td><td>✅ Complete</td><td>7-signal engine, escalation at 0.70 and 0.90</td></tr>
+    <tr><td>Live dashboard</td><td>✅ Complete</td><td>9 pages, Supabase Realtime, polling fallback</td></tr>
+    <tr><td>Four model comparison</td><td>✅ Complete</td><td>XGBoost, random forest, logistic regression, isolation forest</td></tr>
+    <tr><td>Deployment</td><td>✅ Configured</td><td>render.yaml + vercel.json committed; Supabase project created</td></tr>
+    <tr><td>CI/CD</td><td>✅ Complete</td><td>GitHub Actions: pytest + Vite build on every push</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     15 · LIMITATIONS & FUTURE WORK
+══════════════════════════════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-num">Section 15</div>
+  <h2>Limitations &amp; Future Work</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Current Limitations</h3>
+      <div class="callout warn">
+        <strong>Two days of data</strong>
+        No weekly or seasonal patterns are learned. The dataset covers 48 hours of European
+        cardholders from 2013. Fraud tactics have evolved significantly.
+      </div>
+      <div class="callout warn">
+        <strong>Anonymised features</strong>
+        V1–V28 are PCA components. No business-interpretable explanation of <em>why</em> a
+        transaction scored highly can be given — only which PCA dimensions drove it.
+      </div>
+      <div class="callout warn">
+        <strong>Synthetic account attributes</strong>
+        Account IDs, merchants and locations are derived from PCA hashes. The aggregation
+        mechanism is correct; the signals would be richer with real account history.
+      </div>
+      <div class="callout warn">
+        <strong>Small positive class</strong>
+        52 frauds in the test split means metrics carry wide confidence intervals. One extra
+        caught fraud moves recall by ~2 percentage points.
+      </div>
+    </div>
+    <div>
+      <h3>Path to Production</h3>
+      <div class="phase-list">
+        <div class="phase-item">
+          <div class="phase-num">1</div>
+          <div class="phase-body"><h4>Run Supabase Migrations</h4><p>Execute <code>0001_init.sql</code> and <code>0002_investigations.sql</code> in SQL Editor. Without this, all 5 tables return 404.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num brand">2</div>
+          <div class="phase-body"><h4>Add Service-Role Key</h4><p>Set <code>SUPABASE_SERVICE_ROLE_KEY</code> in Render dashboard (Settings → Environment). The engine will persist to Postgres once this is set.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">3</div>
+          <div class="phase-body"><h4>Set VITE_API_URL in Vercel</h4><p>Add the Render service URL as <code>VITE_API_URL</code> in Vercel project environment variables.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">4</div>
+          <div class="phase-body"><h4>Retrain on Current Data</h4><p>Replace the ULB dataset with current transaction data, re-run training, commit the new artifacts and redeploy Render.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num green">5</div>
+          <div class="phase-body"><h4>Replace Generator with Real Stream</h4><p><code>transaction_stream</code> is the only component that knows where events come from. Swap it for a Kafka/Redis Streams consumer yielding the same <code>TransactionEvent</code> — everything downstream is unchanged.</p></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">6</div>
+          <div class="phase-body"><h4>Add Drift Monitoring</h4><p><code>model_metrics</code> records evaluation runs. Add an alert when live precision or recall deviates by more than 5% from the baseline recorded at training time.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Predictive Financial Fraud Analytics using Machine Learning &middot; NPN Team 47 &middot; v1.0.0 &middot; December 2026</span>
+    <span>GitHub: kalidandiinitish-git / predictive-financial-fraud-analytics-ml</span>
+  </div>
+</div>
+
+</body>
+</html>
