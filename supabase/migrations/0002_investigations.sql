@@ -1,5 +1,5 @@
 -- =====================================================================
--- FraudStream AI - explainable investigation workbench
+-- Predictive Financial Fraud Analytics - explainable investigation workbench
 --
 -- The ML engine remains the only writer (through the service-role key).
 -- Authenticated browser users can read cases and notes; all workflow

@@ -9,15 +9,13 @@
 
 services:
   - type: web
-    # Must stay `fraudstream-ai-engine-0t6q`. This is the service the dashboard
-    # actually calls - the host is hardcoded as PRODUCTION_ENGINE_URL in
-    # frontend/services/api.js because the Vercel project sets no env vars. The
-    # name here was `fraudstream-ai-engine`, which matched nothing in the
-    # workspace, so a blueprint sync on 2026-08-17 created a second free service
-    # under that name: same code, same autostarted stream, burning free-tier
-    # hours, with nothing pointing at it. Renaming this is what stops it coming
-    # back. A blueprint matches an existing service by name; changing this to
-    # anything else creates a new service rather than updating this one.
+    # NOTE: The service name `fraudstream-ai-engine-0t6q` is the Render-generated
+    # slug for the live production service. The dashboard hardcodes this hostname
+    # in frontend/src/services/api.js as PRODUCTION_ENGINE_URL. Do NOT change
+    # this name without also updating that constant and redeploying the frontend,
+    # or all production API calls will silently fail. To rename, use the Render
+    # dashboard (Service Settings → Service Name), copy the new .onrender.com
+    # hostname, update PRODUCTION_ENGINE_URL, then redeploy Vercel.
     name: fraudstream-ai-engine-0t6q
     runtime: python
     plan: free
@@ -77,6 +75,7 @@ services:
       # answering 200 while the browser drops every response, so the dashboard
       # reports an unreachable engine and the logs show a healthy one.
       # Scheme included, no trailing slash.
+      # e.g. https://predictive-financial-fraud-analytics-ml.vercel.app
       - key: CORS_ORIGINS
         sync: false
 

@@ -1,4 +1,4 @@
-"""Central configuration for the FraudStream AI ML engine.
+"""Central configuration for the Predictive Financial Fraud Analytics ML engine.
 
 Every tunable value lives here so the training pipeline, the streaming engine
 and the API all agree on paths, thresholds and risk bands.
@@ -226,7 +226,8 @@ class Settings:
     )
     #: Origins that cannot be listed one by one, because the platform issues a
     #: new hostname per deployment. Vercel gives each project and each preview
-    #: its own host — fraudstream-ai.vercel.app, fraudstream-ai-iota.vercel.app,
+    #: its own host — predictive-financial-fraud-analytics-ml.vercel.app,
+    #: predictive-financial-fraud-analytics-ml-iota.vercel.app,
     #: npn-cognizant-team-47-seven.vercel.app, plus a -git-<branch>- and a
     #: -<hash>-<team> host for every push. An exact allow-list matches whichever
     #: of those was current when it was written and silently stops matching on
@@ -239,7 +240,7 @@ class Settings:
         default_factory=lambda: os.getenv(
             "CORS_ORIGIN_REGEX",
             r"^(?:https?://(?:localhost|127\.0\.0\.1)(?::\d+)?"
-            r"|https://(?:fraudstream-ai|npn-cognizant-team-47)[a-z0-9-]*\.vercel\.app)$",
+            r"|https://(?:predictive-financial-fraud-analytics-ml|npn-cognizant-team-47)[a-z0-9-]*\.vercel\.app)$",
         )
     )
     require_auth: bool = field(default_factory=lambda: _env_bool("REQUIRE_AUTH", True))

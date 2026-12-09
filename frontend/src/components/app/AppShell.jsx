@@ -190,7 +190,7 @@ function Sidebar({ open, onClose }) {
         aria-label="Sections"
       >
         <div className="flex h-[64px] items-center justify-between gap-2 border-b border-white/8 px-4">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="FraudStream AI home">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="Predictive Financial Fraud Analytics home">
             <Logo className="h-7 w-7" />
             <span className="text-[15.5px] font-semibold tracking-tightest text-white">
               FraudStream<span className="text-brand-400">.</span>

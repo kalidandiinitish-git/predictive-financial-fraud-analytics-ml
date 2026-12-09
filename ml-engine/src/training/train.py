@@ -730,7 +730,7 @@ def print_summary(metadata: Dict[str, Any], results: List[Dict[str, Any]]) -> No
     line = "-" * 98
     print()
     print(line)
-    print("FraudStream AI - model comparison (validation split)")
+    print("Predictive Financial Fraud Analytics - model comparison (validation split)")
     print(line)
     print(
         f"{'model':<24}{'PR-AUC':>9}{'ROC-AUC':>9}{'prec':>9}{'recall':>9}"
@@ -794,7 +794,7 @@ def _fmt(value: Optional[float]) -> str:
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Train the FraudStream AI fraud detection model."
+        description="Train the Predictive Financial Fraud Analytics fraud detection model."
     )
     parser.add_argument("--data", type=str, default=None, help="Path to the transaction CSV.")
     parser.add_argument("--max-rows", type=int, default=None, help="Read only the first N rows.")

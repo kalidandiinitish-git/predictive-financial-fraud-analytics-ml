@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 // Live Render deployment of ml-engine (render.yaml). Only the default for a
 // build with no VITE_API_URL - when it goes stale every production call fails,
 // so it has to point at a host that actually answers.
+// Service: Predictive Financial Fraud Analytics - Detection Engine (Render)
 const PRODUCTION_ENGINE_URL = 'https://fraudstream-ai-engine-0t6q.onrender.com';
 
 const baseURL =

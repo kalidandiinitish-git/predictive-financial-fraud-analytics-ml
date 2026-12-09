@@ -14,7 +14,7 @@ if (-not (Test-Path $python)) {
 }
 
 $env:PYTHONIOENCODING = "utf-8"
-Write-Output "FraudStream AI engine -> http://127.0.0.1:8000  (docs at /docs)"
+Write-Output "Predictive Financial Fraud Analytics - Detection Engine -> http://127.0.0.1:8000  (docs at /docs)"
 Push-Location $engine
 & $python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 Pop-Location

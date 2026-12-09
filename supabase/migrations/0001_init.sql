@@ -1,5 +1,5 @@
 -- =====================================================================
--- FraudStream AI - database schema
+-- Predictive Financial Fraud Analytics - database schema
 -- PRD reference: supabase_database.tables + supabase_database.security
 --
 -- Apply with either:

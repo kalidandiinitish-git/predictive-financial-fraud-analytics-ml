@@ -1,4 +1,4 @@
-# FraudStream AI - ML engine dependencies (pinned)
+# Predictive Financial Fraud Analytics - ML engine dependencies (pinned)
 # Python 3.10+ required.
 
 # --- API layer ---

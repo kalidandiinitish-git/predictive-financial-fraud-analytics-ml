@@ -1,6 +1,6 @@
 # ML engine
 
-Python side of FraudStream AI: preprocessing, training, the pseudo-streaming
+Python side of Predictive Financial Fraud Analytics using Machine Learning: preprocessing, training, the pseudo-streaming
 generator, the risk engine and the FastAPI service.
 
 ## Layout

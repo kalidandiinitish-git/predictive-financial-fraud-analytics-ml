@@ -27,7 +27,7 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
   }
 }
 
-Write-Output "FraudStream AI dashboard -> http://127.0.0.1:5173"
+Write-Output "Predictive Financial Fraud Analytics - Dashboard -> http://127.0.0.1:5173"
 Push-Location $frontend
 & $node $vite --port 5173 --host 127.0.0.1
 Pop-Location

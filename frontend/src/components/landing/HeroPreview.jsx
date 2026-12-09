@@ -40,7 +40,7 @@ export default function HeroPreview() {
             <span className="h-2.5 w-2.5 rounded-full bg-ink-900/15" />
           </div>
           <div className="mono flex-1 truncate rounded border border-hairline bg-white px-2.5 py-1 text-ink-500">
-            fraudstream.app/app/monitor
+            predictive-financial-fraud-analytics-ml.vercel.app/app/monitor
           </div>
           <span className="hidden items-center gap-1.5 text-2xs font-semibold uppercase tracking-[0.12em] text-ink-500 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />

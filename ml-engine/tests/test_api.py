@@ -283,7 +283,8 @@ def test_alert_status_update_requires_a_known_alert(client):
 # CORS
 #
 # Vercel mints a new hostname for every project and every preview deployment
-# (fraudstream-ai.vercel.app, fraudstream-ai-iota.vercel.app,
+# (predictive-financial-fraud-analytics-ml.vercel.app,
+# predictive-financial-fraud-analytics-ml-iota.vercel.app,
 # npn-cognizant-team-47-seven.vercel.app, ...). An allow-list of exact origins
 # therefore goes stale on a redeploy: the engine keeps answering 200, the
 # browser drops the response for want of an Access-Control-Allow-Origin header,
@@ -292,10 +293,10 @@ def test_alert_status_update_requires_a_known_alert(client):
 # ---------------------------------------------------------------------------
 
 DASHBOARD_ORIGINS = [
-    "https://fraudstream-ai.vercel.app",
-    "https://fraudstream-ai-iota.vercel.app",
+    "https://predictive-financial-fraud-analytics-ml.vercel.app",
+    "https://predictive-financial-fraud-analytics-ml-iota.vercel.app",
     "https://npn-cognizant-team-47-seven.vercel.app",
-    "https://fraudstream-ai-git-main-team47.vercel.app",
+    "https://predictive-financial-fraud-analytics-ml-git-main-team47.vercel.app",
     "https://npn-cognizant-team-47-9f3ka2x1-team47.vercel.app",
     "http://localhost:5173",
     "http://127.0.0.1:4173",
@@ -329,8 +330,8 @@ def test_dashboard_origins_survive_preflight(client, origin):
         "https://evil.example.com",
         # A look-alike must not pass: matching must be anchored to the whole
         # host, not merely contained in it.
-        "https://fraudstream-ai.vercel.app.evil.com",
-        "https://not-fraudstream-ai.vercel.app",
+        "https://predictive-financial-fraud-analytics-ml.vercel.app.evil.com",
+        "https://not-predictive-financial-fraud-analytics-ml.vercel.app",
     ],
 )
 def test_unrelated_origins_are_refused(client, origin):

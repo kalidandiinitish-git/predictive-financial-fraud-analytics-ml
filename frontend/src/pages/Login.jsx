@@ -121,7 +121,7 @@ export default function Login() {
       {/* form side */}
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="FraudStream AI home">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="Predictive Financial Fraud Analytics home">
             <Logo />
             <span className="text-[17px] font-semibold tracking-tightest text-ink-900">
               FraudStream<span className="text-brand-500">.</span>
