@@ -75,7 +75,7 @@ services:
       # answering 200 while the browser drops every response, so the dashboard
       # reports an unreachable engine and the logs show a healthy one.
       # Scheme included, no trailing slash.
-      # e.g. https://predictive-financial-fraud-analytics-ml.vercel.app
+      # e.g. https://predictive-financial-fraud-analytics-using-5jzit57vj.vercel.app
       - key: CORS_ORIGINS
         sync: false
 

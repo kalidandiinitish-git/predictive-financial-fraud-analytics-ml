@@ -293,6 +293,8 @@ def test_alert_status_update_requires_a_known_alert(client):
 # ---------------------------------------------------------------------------
 
 DASHBOARD_ORIGINS = [
+    "https://predictive-financial-fraud-analytics-using-5jzit57vj.vercel.app",
+    "https://predictive-financial-fraud-analytics-using-ml.vercel.app",
     "https://predictive-financial-fraud-analytics-ml.vercel.app",
     "https://predictive-financial-fraud-analytics-ml-iota.vercel.app",
     "https://npn-cognizant-team-47-seven.vercel.app",
@@ -332,6 +334,7 @@ def test_dashboard_origins_survive_preflight(client, origin):
         # host, not merely contained in it.
         "https://predictive-financial-fraud-analytics-ml.vercel.app.evil.com",
         "https://not-predictive-financial-fraud-analytics-ml.vercel.app",
+        "https://predictive-financial-fraud-analyticsattacker.vercel.app",
     ],
 )
 def test_unrelated_origins_are_refused(client, origin):
