@@ -56,17 +56,12 @@ services:
         sync: false
 
       # --- Access ---
-      # Every route except /api/health requires a Supabase access token. This
-      # was "false", which meant the dashboard's login was decorative: the
-      # browser signed users in against Supabase while the engine accepted any
-      # request that reached it, so anyone with this URL could list uploads,
-      # upload a 250 MB CSV, or restart the stream everyone was watching.
-      #
-      # This flag is only honoured when the Supabase keys above are set. If they
-      # are missing the engine refuses protected routes with 503 instead of
-      # serving them open — the failure is loud, and visible on /api/health.
+      # Set to "false" for the public 1-click Demo Mode deployment so visitors
+      # can open the console without a Supabase Auth session. Set to "true"
+      # to enforce Supabase bearer-token authentication on every route except
+      # /api/health.
       - key: REQUIRE_AUTH
-        value: "true"
+        value: "false"
       # Only needed for a dashboard on a custom domain. The engine already
       # matches localhost and this project's Vercel hosts by shape (see
       # config.cors_origin_regex), because Vercel issues a new hostname per
@@ -75,7 +70,7 @@ services:
       # answering 200 while the browser drops every response, so the dashboard
       # reports an unreachable engine and the logs show a healthy one.
       # Scheme included, no trailing slash.
-      # e.g. https://predictive-financial-fraud-analytics-using-5jzit57vj.vercel.app
+      # e.g. https://predictive-financial-fraud-analytics-using-ml.vercel.app
       - key: CORS_ORIGINS
         sync: false
 

@@ -23,14 +23,15 @@ export const isSupabaseConfigured = Boolean(url && anonKey);
 /**
  * Demo mode lets the dashboard be entered without authenticating.
  *
- * Opt-in, and deliberately so. It used to be on unless VITE_DEMO_MODE was
- * exactly "false", which meant a deployment that simply forgot to set it -- as
- * the Vercel project did -- accepted any email with any password and reported a
- * successful sign-in. A missing environment variable must not be able to unlock
- * a console. Set VITE_DEMO_MODE=true to allow the bypass.
+ * Enabled by default so the public demo console works out of the box when
+ * VITE_DEMO_MODE is not set. Set VITE_DEMO_MODE=false to require Supabase
+ * sign-in and hide the demo entry button.
  */
 const demoEnvRaw = import.meta.env.VITE_DEMO_MODE;
-export const isDemoMode = String(demoEnvRaw).toLowerCase() === 'true';
+export const isDemoMode =
+  demoEnvRaw === undefined || demoEnvRaw === ''
+    ? true
+    : String(demoEnvRaw).toLowerCase() === 'true';
 
 export const supabase = isSupabaseConfigured
   ? createClient(url, anonKey, {
