@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import api, { getEngineStatus, subscribeEngineStatus } from '../services/api';
 import { supabase } from '../lib/supabaseClient';
+import { useAuth } from './AuthContext';
 import useInterval from '../hooks/useInterval';
 
 const RUNNING_POLL_MS = 2000;
@@ -30,6 +31,7 @@ function mergeById(existing, incoming, key, limit) {
 }
 
 export function StreamProvider({ children }) {
+  const { isDemoSession } = useAuth();
   const [health, setHealth] = useState(null);
   const [metrics, setMetrics] = useState(null);
   const [transactions, setTransactions] = useState([]);
@@ -44,7 +46,9 @@ export function StreamProvider({ children }) {
   const [initialising, setInitialising] = useState(true);
   const [busy, setBusy] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState(null);
-  const [realtimeStatus, setRealtimeStatus] = useState(supabase ? 'connecting' : 'disabled');
+  const [realtimeStatus, setRealtimeStatus] = useState(
+    supabase && !isDemoSession ? 'connecting' : 'disabled',
+  );
   const [paused, setPaused] = useState(false);
   const [engineStatus, setEngineStatus] = useState(getEngineStatus);
 
@@ -165,8 +169,12 @@ export function StreamProvider({ children }) {
   }, [paused]);
 
   useEffect(() => {
-    if (!supabase) return undefined;
+    if (!supabase || isDemoSession) {
+      setRealtimeStatus('disabled');
+      return undefined;
+    }
 
+    setRealtimeStatus('connecting');
     const channel = supabase
       .channel('fraudstream-live')
       .on(
@@ -226,7 +234,7 @@ export function StreamProvider({ children }) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [refreshInvestigations]);
+  }, [refreshInvestigations, isDemoSession]);
 
   // ---- Actions -----------------------------------------------------------
   const startStream = useCallback(

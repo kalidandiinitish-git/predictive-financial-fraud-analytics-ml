@@ -144,7 +144,7 @@ function RealtimePill() {
     : realtimeStatus === 'connected'
       ? { tone: 'bg-emerald-500', label: 'Realtime live' }
       : realtimeStatus === 'disabled'
-        ? { tone: 'bg-amber-500', label: 'Polling only' }
+        ? { tone: 'bg-emerald-500', label: 'Live polling' }
         : realtimeStatus === 'error'
           ? { tone: 'bg-amber-500', label: 'Realtime retrying' }
           : { tone: 'bg-sky-500', label: 'Connecting' };
